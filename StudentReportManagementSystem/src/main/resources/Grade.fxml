@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.srms.controller.GradeController">
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+            </padding>
+            <TextField fx:id="studentIdField" promptText="Student ID"/>
+            <TextField fx:id="courseIdField" promptText="Course ID"/>
+            <TextField fx:id="gradeValueField" promptText="Grade Value"/>
+            <DatePicker fx:id="dateRecordedPicker" promptText="Date Recorded"/>
+            <HBox spacing="10">
+                <Button text="Add Grade" onAction="#handleAddGrade"/>
+                <Button text="Update Grade" onAction="#handleUpdateGrade"/>
+                <Button text="Delete Grade" onAction="#handleDeleteGrade"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="gradeTable">
+            <columns>
+                <TableColumn text="ID" fx:id="idColumn"/>
+                <TableColumn text="Student ID" fx:id="studentIdColumn"/>
+                <TableColumn text="Course ID" fx:id="courseIdColumn"/>
+                <TableColumn text="Grade" fx:id="gradeValueColumn"/>
+                <TableColumn text="Date Recorded" fx:id="dateRecordedColumn"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

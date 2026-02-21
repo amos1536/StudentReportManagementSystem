@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.srms.controller.CourseController">
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+            </padding>
+            <TextField fx:id="courseCodeField" promptText="Course Code"/>
+            <TextField fx:id="courseTitleField" promptText="Course Title"/>
+            <TextField fx:id="creditsField" promptText="Credits"/>
+            <HBox spacing="10">
+                <Button text="Add Course" onAction="#handleAddCourse"/>
+                <Button text="Update Course" onAction="#handleUpdateCourse"/>
+                <Button text="Delete Course" onAction="#handleDeleteCourse"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="courseTable">
+            <columns>
+                <TableColumn text="Code" fx:id="courseCodeColumn"/>
+                <TableColumn text="Title" fx:id="courseTitleColumn"/>
+                <TableColumn text="Credits" fx:id="creditsColumn"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

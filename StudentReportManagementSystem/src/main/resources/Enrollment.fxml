@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.srms.controller.EnrollmentController"
+            style="-fx-background-color: linear-gradient(to bottom, #f9f9f9, #e6ecf2);">
+
+
+    <top>
+        <VBox spacing="12" style="-fx-padding: 20; -fx-background-color: #ecf0f1; -fx-background-radius: 8;">
+
+            <Label text="Manage Enrollments"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;
+                          -fx-padding: 10; -fx-background-color: #2980b9;"
+                   maxWidth="Infinity"/>
+
+
+            <TextField fx:id="studentIdField" promptText="Student ID"
+                       prefWidth="250" style="-fx-background-radius: 6; -fx-padding: 6; -fx-border-color: #2980b9;"/>
+            <TextField fx:id="courseIdField" promptText="Course ID"
+                       prefWidth="250" style="-fx-background-radius: 6; -fx-padding: 6; -fx-border-color: #2980b9;"/>
+            <DatePicker fx:id="enrollmentDatePicker" promptText="Enrollment Date"
+                        prefWidth="250" style="-fx-background-radius: 6; -fx-padding: 6; -fx-border-color: #2980b9;"/>
+
+
+            <HBox spacing="12" alignment="CENTER">
+                <Button text="Add Enrollment" onAction="#handleAddEnrollment"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;
+                               -fx-background-radius: 6; -fx-padding: 6 14;"/>
+                <Button text="Update Enrollment" onAction="#handleUpdateEnrollment"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold;
+                               -fx-background-radius: 6; -fx-padding: 6 14;"/>
+                <Button text="Delete Enrollment" onAction="#handleDeleteEnrollment"
+                        style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold;
+                               -fx-background-radius: 6; -fx-padding: 6 14;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+
+    <center>
+        <TableView fx:id="enrollmentTable"
+                   style="-fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 6;
+                          -fx-table-cell-border-color: #dfe6e9; -fx-padding: 10;"
+                   prefHeight="350" prefWidth="650">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="80"/>
+                <TableColumn fx:id="studentIdColumn" text="Student ID" prefWidth="150"/>
+                <TableColumn fx:id="courseIdColumn" text="Course ID" prefWidth="150"/>
+                <TableColumn fx:id="enrollmentDateColumn" text="Enrollment Date" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

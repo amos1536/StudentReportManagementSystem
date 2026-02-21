@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.srms.controller.StudentController"
+            style="-fx-background-color: #f9f9f9;">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #ecf0f1;">
+            <Label text="Manage Students"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+
+            <TextField fx:id="regNoField" promptText="Registration Number" prefWidth="250"/>
+            <TextField fx:id="firstNameField" promptText="First Name" prefWidth="250"/>
+            <TextField fx:id="lastNameField" promptText="Last Name" prefWidth="250"/>
+            <TextField fx:id="emailField" promptText="Email" prefWidth="250"/>
+            <DatePicker fx:id="dobPicker" promptText="Date of Birth" prefWidth="250"/>
+            <TextField fx:id="departmentField" promptText="Department" prefWidth="250"/>
+            <DatePicker fx:id="enrollmentDatePicker" promptText="Enrollment Date" prefWidth="250"/>
+
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Add Student" onAction="#handleAddStudent"/>
+                <Button text="Update Student" onAction="#handleUpdateStudent"/>
+                <Button text="Delete Student" onAction="#handleDeleteStudent"/>
+            </HBox>
+        </VBox>
+    </top>
+
+
+    <center>
+        <TableView fx:id="studentTable" prefHeight="300" prefWidth="700">
+            <columns>
+                <TableColumn text="Reg No" fx:id="regNoColumn" prefWidth="100"/>
+                <TableColumn text="First Name" fx:id="firstNameColumn" prefWidth="120"/>
+                <TableColumn text="Last Name" fx:id="lastNameColumn" prefWidth="120"/>
+                <TableColumn text="Email" fx:id="emailColumn" prefWidth="180"/>
+                <TableColumn text="DOB" fx:id="dobColumn" prefWidth="100"/>
+                <TableColumn text="Department" fx:id="departmentColumn" prefWidth="150"/>
+                <TableColumn text="Enrollment Date" fx:id="enrollmentDateColumn" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

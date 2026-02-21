@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.srms.controller.ReportController"
+            style="-fx-background-color: linear-gradient(to bottom, #f9f9f9, #e6ecf2);">
+
+
+    <top>
+        <Label text="Grade Report"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;
+                      -fx-padding: 12; -fx-background-color: #2980b9; -fx-alignment: center;"
+               maxWidth="Infinity"/>
+    </top>
+
+    <center>
+        <TableView fx:id="reportTable"
+                   style="-fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 6;
+                          -fx-table-cell-border-color: #dfe6e9; -fx-padding: 15;"
+                   prefHeight="400" prefWidth="700">
+            <columns>
+                <TableColumn fx:id="regNoColumn" text="Registration No" prefWidth="120"/>
+                <TableColumn fx:id="studentNameColumn" text="Student Name" prefWidth="150"/>
+                <TableColumn fx:id="courseCodeColumn" text="Course Code" prefWidth="100"/>
+                <TableColumn fx:id="courseTitleColumn" text="Course Title" prefWidth="200"/>
+                <TableColumn fx:id="gradeColumn" text="Grade" prefWidth="80"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>
