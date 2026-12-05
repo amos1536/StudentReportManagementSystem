@@ -1,24 +1,30 @@
 package org.srms.config;
 
+import io.github.cdimascio.dotenv.Dotenv;
 import java.sql.*;
 
 public class DatabaseConfig {
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/";
-    private static final String USER = "kemboi";
-    private static final String PASS = "Kipngeno@1536";
-    private static final String DB_NAME = "kemboiAmosKipngenoStudentReportManagementSystem_db";
+
+    private static final Dotenv dotenv = Dotenv.load();
+
+    private static final String DB_URL = dotenv.get("DB_URL");
+    private static final String USER = dotenv.get("DB_USER");
+    private static final String PASS = dotenv.get("DB_PASSWORD");
+    private static final String DB_NAME = dotenv.get("DB_NAME");
 
     // Initialize database and tables
     public static void initializeDatabase() {
+
         try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
              Statement stmt = conn.createStatement()) {
 
             // Create database if not exists
-            stmt.executeUpdate("CREATE DATABASE IF NOT EXISTS " + DB_NAME);
+            stmt.executeUpdate("CREATE DATABASE IF NOT EXISTS `" + DB_NAME + "`");
+
             System.out.println("Database created/verified: " + DB_NAME);
 
-
-            try (Connection dbConn = DriverManager.getConnection(DB_URL + DB_NAME, USER, PASS);
+            try (Connection dbConn = DriverManager.getConnection(
+                    DB_URL + DB_NAME, USER, PASS);
                  Statement dbStmt = dbConn.createStatement()) {
 
                 // Students table
@@ -57,13 +63,15 @@ public class DatabaseConfig {
 
                 System.out.println("Tables created/verified successfully.");
             }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
-    // Utility method to get connection to the SRMS DB
+    // Utility method to get connection to SRMS database
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(DB_URL + DB_NAME, USER, PASS);
+        return DriverManager.getConnection(
+                DB_URL + DB_NAME, USER, PASS);
     }
 }
